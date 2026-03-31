@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mazazas | Fundo & Encontros</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    /* Tema claro (futurista clean) */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #eef2f5 0%, #e0e7ed 100%);
+      --surface: rgba(255, 255, 255, 0.85);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-primary: #1a2634;
+      --text-secondary: #4a5b6e;
+      --border: rgba(0, 0, 0, 0.08);
+      --accent: #2d7a9b;
+      --accent-hover: #1f5e7a;
+      --accent-soft: #e1f0f5;
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+      --input-bg: #ffffff;
+      --progress-bg: #dce5ec;
+      --tab-active: #2d7a9b;
+      --tab-inactive: #7c8b9c;
+      --glass-border: 1px solid rgba(255,255,255,0.3);
+    }
+    /* Tema escuro (futurista premium) */
+    body.dark {
+      --bg-gradient: linear-gradient(135deg, #0a0f14 0%, #11181f 100%);
+      --surface: rgba(20, 28, 36, 0.85);
+      --card-bg: rgba(28, 36, 45, 0.96);
+      --text-primary: #edf2f7;
+      --text-secondary: #a0b3c9;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #3b9bd5;
+      --accent-hover: #62b3e5;
+      --accent-soft: #1e2e3b;
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+      --input-bg: #1e2a32;
+      --progress-bg: #2a3a44;
+      --tab-active: #3b9bd5;
+      --tab-inactive: #6a7e94;
+      --glass-border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      transition: background 0.3s, color 0.2s;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+      backdrop-filter: blur(0px);
+    }
+
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header com glassmorphism */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 0.8rem 1.5rem;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      border: var(--glass-border);
+      box-shadow: var(--shadow);
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent), #7ac4e8);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo p {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.3px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .btn-icon {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      color: var(--text-primary);
+      backdrop-filter: blur(4px);
+    }
+    .btn-icon:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: var(--surface);
+      padding: 0.4rem 1.2rem;
+      border-radius: 3rem;
+      backdrop-filter: blur(8px);
+      border: var(--glass-border);
+    }
+
+    /* Tabs futuristas */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      border-radius: 3rem;
+      padding: 0.3rem;
+      margin-bottom: 2rem;
+      border: var(--glass-border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--tab-inactive);
+      transition: 0.2s;
+      border-radius: 2rem;
+      backdrop-filter: blur(4px);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 4px 12px rgba(45,122,155,0.3);
+    }
+    .tab-pane {
+      display: none;
+      animation: fadeUp 0.3s ease-out;
+    }
+    .tab-pane.active-pane {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Cards com efeito de vidro + borda sutil */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(0px);
+      border-radius: 1.8rem;
+      padding: 1.6rem;
+      margin-bottom: 1.8rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 40px -16px rgba(0,0,0,0.2);
+    }
+    .card-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      padding-left: 0.8rem;
+      border-left: 4px solid var(--accent);
+      letter-spacing: -0.2px;
+    }
+
+    /* Progresso moderno */
+    .meta-wrapper {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border-radius: 1.8rem;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.8rem;
+      border: var(--glass-border);
+    }
+    .meta-stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .progress-modern {
+      background: var(--progress-bg);
+      border-radius: 3rem;
+      height: 0.7rem;
+      overflow: hidden;
+    }
+    .progress-fill-modern {
+      background: linear-gradient(90deg, var(--accent), #64c4f0);
+      width: 0%;
+      height: 100%;
+      border-radius: 3rem;
+      transition: width 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Formulários */
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .input-group {
+      flex: 1;
+      min-width: 160px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+    }
+    input, textarea, .file-label {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 1.2rem;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59,155,213,0.2);
+    }
+    button {
+      background: var(--accent);
+      border: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+    }
+    button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-outline-light {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+    .grid-membros {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .membro-item {
+      background: var(--accent-soft);
+      border-radius: 1.2rem;
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.1s;
+    }
+    /* eventos */
+    .evento-item {
+      background: var(--accent-soft);
+      border-radius: 1.2rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    /* comentários */
+    .comment {
+      background: var(--surface);
+      border-radius: 1.2rem;
+      padding: 0.9rem;
+      margin-bottom: 0.8rem;
+      border-left: 3px solid var(--accent);
+    }
+    /* pagamentos */
+    .payment-item {
+      background: var(--surface);
+      border-radius: 1.2rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+    .payment-img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 1rem;
+      background: #ccc;
+    }
+    /* Modal futurista */
+    .modal {
+      display: none;
+      position: fixed;
+      top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(12px);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: var(--card-bg);
+      max-width: 480px;
+      width: 90%;
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+    }
+    .close-modal {
+      float: right;
+      cursor: pointer;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .tab-btn { padding: 0.5rem 1rem; font-size: 0.8rem; }
+      .card-title { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <div class="header">
+    <div class="logo">
+      <h1>MAZAZAS</h1>
+      <p>Fundo Colectivo · Encontros</p>
+    </div>
+    <div class="header-actions">
+      <button id="darkModeToggle" class="btn-icon">🌙 Escuro</button>
+      <div id="userArea" class="user-info">
+        <span id="userStatus">Visitante</span>
+        <button id="loginBtn" class="btn-icon">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navegação por abas -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="fundo">Fundo</button>
+    <button class="tab-btn" data-tab="eventos">Eventos</button>
+    <button class="tab-btn" data-tab="comentarios">Dicas</button>
+    <button class="tab-btn" data-tab="pagamentos">Comprovativos</button>
+  </div>
+
+  <!-- Aba Fundo -->
+  <div id="fundoPane" class="tab-pane active-pane">
+    <div class="meta-wrapper">
+      <div class="meta-stats">
+        <span>🎯 Meta colectiva: 10 000 MT</span>
+        <span id="percentText">0%</span>
+      </div>
+      <div class="progress-modern">
+        <div class="progress-fill-modern" id="progressFillModern" style="width:0%"></div>
+      </div>
+      <div style="margin-top: 0.8rem; font-weight: 500;">Total acumulado: <span id="totalAcumuladoFundo">0 MT</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Nova contribuição</div>
+      <div class="form-row">
+        <div class="input-group">
+          <label>Nome</label>
+          <input type="text" id="contribNome" placeholder="Ex: Ana Silva">
+        </div>
+        <div class="input-group">
+          <label>Valor (MT)</label>
+          <input type="number" id="contribValor" placeholder="250">
+        </div>
+        <button id="addContribBtn">Adicionar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Membros que contribuíram</div>
+      <div id="membrosGrid" class="grid-membros"></div>
+    </div>
+  </div>
+
+  <!-- Aba Eventos -->
+  <div id="eventosPane" class="tab-pane">
+    <div class="card">
+      <div class="card-title">Próximos encontros</div>
+      <div id="eventosList"></div>
+    </div>
+  </div>
+
+  <!-- Aba Comentários e Dicas -->
+  <div id="comentariosPane" class="tab-pane">
+    <div class="card">
+      <div class="card-title">Dicas e mensagens</div>
+      <div id="commentsList" style="margin-bottom: 1rem;"></div>
+      <div class="form-row">
+        <div class="input-group" style="flex:3">
+          <textarea id="newComment" rows="2" placeholder="Partilhe uma dica ou ideia..."></textarea>
+        </div>
+        <button id="addCommentBtn">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Aba Pagamentos / Comprovativos -->
+  <div id="pagamentosPane" class="tab-pane">
+    <div class="card">
+      <div class="card-title">Comprovativo de depósito</div>
+      <div class="form-row">
+        <div class="input-group">
+          <label>Descrição (opcional)</label>
+          <input type="text" id="paymentDesc" placeholder="Ex: depósito de 500 MT">
+        </div>
+        <div class="input-group">
+          <label>Screenshot</label>
+          <input type="file" id="paymentFile" accept="image/*">
+        </div>
+        <button id="uploadPaymentBtn">Anexar comprovativo</button>
+      </div>
+      <div style="margin-top: 1.5rem;">
+        <div class="card-title" style="font-size:1.2rem;">Histórico de comprovativos</div>
+        <div id="paymentsList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Login/Registo -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeModal">&times;</span>
+    <div id="authTabs" style="display: flex; gap:1rem; margin-bottom: 1.5rem;">
+      <button id="showLoginTab" style="background: var(--accent); color:white;">Iniciar sessão</button>
+      <button id="showRegTab" class="btn-outline-light">Registar</button>
+    </div>
+    <div id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Email" style="margin-bottom:0.8rem;">
+      <input type="password" id="loginPassword" placeholder="Palavra-passe">
+      <button id="doLoginBtn" style="margin-top:1rem; width:100%;">Entrar</button>
+    </div>
+    <div id="regForm" style="display:none;">
+      <input type="text" id="regName" placeholder="Nome" style="margin-bottom:0.8rem;">
+      <input type="email" id="regEmail" placeholder="Email" style="margin-bottom:0.8rem;">
+      <input type="password" id="regPassword" placeholder="Palavra-passe">
+      <button id="doRegBtn" style="margin-top:1rem; width:100%;">Criar conta</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ---------- DADOS GLOBAIS (mesma lógica original) ----------
+  let membros = [
+    { nome: "Inês Caetano", valor: 250 }, { nome: "Witta", valor: 250 }, { nome: "LuCaetano", valor: 250 },
+    { nome: "JANU", valor: 250 }, { nome: "Sheila Cíntia", valor: 250 }, { nome: "Dudassss", valor: 250 },
+    { nome: "TXITXO", valor: 250 }, { nome: "JuCaetano", valor: 250 }, { nome: "Fucho", valor: 250 },
+    { nome: "TXUTXU", valor: 250 }, { nome: "Da Conceição", valor: 250 }
+  ];
+  let eventos = [
+    { id: "aniversario_tassia", titulo: "Aniversário da mãe de Tássia", dataLocal: "9 de Maio - local por anunciar", confirmacoes: 0 },
+    { id: "sentada_mazazas", titulo: "Sentada Mazazas", dataLocal: "Dezemba Time - local em analise", confirmacoes: 0 },
+    { id: "perder_cartao", titulo: "Reunião", dataLocal: "Data a definir - !!!", confirmacoes: 0 }
+  ];
+  let comentarios = [];
+  let pagamentos = [];
+  let currentUser = null;
+  const META = 10000;
+
+  function calcularTotal() { return membros.reduce((s,m) => s + m.valor, 0); }
+  function atualizarUIProgresso() {
+    const total = calcularTotal();
+    const percent = Math.min((total / META) * 100, 100);
+    document.getElementById('progressFillModern').style.width = percent + '%';
+    document.getElementById('percentText').innerText = Math.floor(percent) + '%';
+    document.getElementById('totalAcumuladoFundo').innerText = total + ' MT';
+  }
+
+  function renderMembros() {
+    const container = document.getElementById('membrosGrid');
+    if (!container) return;
+    if (membros.length === 0) { container.innerHTML = '<div class="membro-item">Nenhuma contribuição ainda</div>'; return; }
+    container.innerHTML = '';
+    membros.forEach((m, idx) => {
+      const div = document.createElement('div');
+      div.className = 'membro-item';
+      div.innerHTML = `<span><strong>${escapeHtml(m.nome)}</strong></span><span>${m.valor} MT</span>
+        <button class="remove-membro" data-idx="${idx}" style="background:#aa5a3a; padding:0.2rem 0.6rem; border-radius:2rem;">X</button>`;
+      container.appendChild(div);
+    });
+    document.querySelectorAll('.remove-membro').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = parseInt(btn.dataset.idx);
+        membros.splice(idx,1);
+        salvarTudo();
+        renderMembros();
+        atualizarUIProgresso();
+        renderEventos();
+      });
+    });
+  }
+
+  function adicionarContribuicao(nome, valor) {
+    if (!nome.trim()) { alert("Insira o nome"); return false; }
+    if (isNaN(valor) || valor <= 0) { alert("Valor inválido"); return false; }
+    membros.push({ nome: nome.trim(), valor: parseFloat(valor) });
+    salvarTudo();
+    renderMembros();
+    atualizarUIProgresso();
+    return true;
+  }
+
+  function renderEventos() {
+    const container = document.getElementById('eventosList');
+    if (!container) return;
+    container.innerHTML = '';
+    eventos.forEach(ev => {
+      const div = document.createElement('div');
+      div.className = 'evento-item';
+      div.innerHTML = `
+        <div><strong>${escapeHtml(ev.titulo)}</strong><br><small>${escapeHtml(ev.dataLocal)}</small></div>
+        <div style="display:flex; gap:0.8rem; align-items:center;">
+          <span>Confirmados: ${ev.confirmacoes}</span>
+          <button class="confirmaEvento" data-id="${ev.id}">Confirmar presença</button>
+        </div>
+      `;
+      container.appendChild(div);
+    });
+    document.querySelectorAll('.confirmaEvento').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const id = btn.dataset.id;
+        const evento = eventos.find(ev => ev.id === id);
+        if (evento) { evento.confirmacoes++; salvarTudo(); renderEventos(); }
+      });
+    });
+  }
+
+  function renderComentarios() {
+    const container = document.getElementById('commentsList');
+    if (!container) return;
+    if (comentarios.length === 0) { container.innerHTML = '<div class="comment">Nenhum comentário ainda. Seja o primeiro!</div>'; return; }
+    container.innerHTML = '';
+    comentarios.slice().reverse().forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'comment';
+      div.innerHTML = `<strong>${escapeHtml(c.autor)}</strong> <span style="font-size:0.7rem;">${new Date(c.timestamp).toLocaleString()}</span><br>${escapeHtml(c.texto)}`;
+      container.appendChild(div);
+    });
+  }
+
+  function renderPagamentos() {
+    const container = document.getElementById('paymentsList');
+    if (!container) return;
+    if (pagamentos.length === 0) { container.innerHTML = '<div class="payment-item">Nenhum comprovativo anexado.</div>'; return; }
+    container.innerHTML = '';
+    pagamentos.slice().reverse().forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'payment-item';
+      div.innerHTML = `
+        <div>${p.imagemDataUrl ? `<img src="${p.imagemDataUrl}" class="payment-img" alt="comprovativo">` : '<div class="payment-img" style="background:#aaa;"></div>'}</div>
+        <div style="flex:1"><strong>${escapeHtml(p.autor)}</strong><br>${escapeHtml(p.descricao || 'Comprovativo')}<br><small>${new Date(p.timestamp).toLocaleString()}</small></div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function salvarTudo() {
+    localStorage.setItem('mazazas_membros', JSON.stringify(membros));
+    localStorage.setItem('mazazas_eventos', JSON.stringify(eventos));
+    localStorage.setItem('mazazas_comentarios', JSON.stringify(comentarios));
+    localStorage.setItem('mazazas_pagamentos', JSON.stringify(pagamentos));
+  }
+  function carregarTudo() {
+    const savedMembros = localStorage.getItem('mazazas_membros');
+    if (savedMembros) membros = JSON.parse(savedMembros);
+    const savedEventos = localStorage.getItem('mazazas_eventos');
+    if (savedEventos) eventos = JSON.parse(savedEventos);
+    const savedComent = localStorage.getItem('mazazas_comentarios');
+    if (savedComent) comentarios = JSON.parse(savedComent);
+    const savedPag = localStorage.getItem('mazazas_pagamentos');
+    if (savedPag) pagamentos = JSON.parse(savedPag);
+  }
+  function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+  // Autenticação
+  let users = [];
+  function loadUsers() { const u = localStorage.getItem('mazazas_users'); if(u) users = JSON.parse(u); else users = []; }
+  function saveUsers() { localStorage.setItem('mazazas_users', JSON.stringify(users)); }
+  function registerUser(name, email, pass) {
+    if(users.find(u=>u.email===email)) return false;
+    users.push({ nome: name, email, password: pass });
+    saveUsers(); return true;
+  }
+  function loginUser(email, pass) {
+    const user = users.find(u=>u.email===email && u.password===pass);
+    if(user) { currentUser = user; localStorage.setItem('mazazas_currentUser', JSON.stringify(user)); return true; }
+    return false;
+  }
+  function loadSession() { const sess = localStorage.getItem('mazazas_currentUser'); if(sess) currentUser = JSON.parse(sess); else currentUser = null; updateUserUI(); }
+  function logout() { currentUser = null; localStorage.removeItem('mazazas_currentUser'); updateUserUI(); }
+  function updateUserUI() {
+    const statusSpan = document.getElementById('userStatus');
+    const loginBtn = document.getElementById('loginBtn');
+    if(currentUser) {
+      statusSpan.innerText = `Olá, ${currentUser.nome}`;
+      loginBtn.innerText = 'Sair';
+      loginBtn.onclick = () => logout();
+    } else {
+      statusSpan.innerText = 'Visitante';
+      loginBtn.innerText = 'Entrar';
+      loginBtn.onclick = () => document.getElementById('authModal').style.display = 'flex';
+    }
+  }
+
+  // Inicialização
+  document.addEventListener('DOMContentLoaded', () => {
+    carregarTudo();
+    loadUsers();
+    loadSession();
+    renderMembros();
+    renderEventos();
+    renderComentarios();
+    renderPagamentos();
+    atualizarUIProgresso();
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panes = { fundo: document.getElementById('fundoPane'), eventos: document.getElementById('eventosPane'), comentarios: document.getElementById('comentariosPane'), pagamentos: document.getElementById('pagamentosPane') };
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.dataset.tab;
+        Object.values(panes).forEach(p => p.classList.remove('active-pane'));
+        panes[tabId].classList.add('active-pane');
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    document.getElementById('addContribBtn').addEventListener('click', () => {
+      if(!currentUser) { alert("Precisa iniciar sessão para adicionar contribuições."); return; }
+      const nome = document.getElementById('contribNome').value;
+      const valor = parseFloat(document.getElementById('contribValor').value);
+      if(adicionarContribuicao(nome, valor)) {
+        document.getElementById('contribNome').value = '';
+        document.getElementById('contribValor').value = '';
+      }
+    });
+    document.getElementById('addCommentBtn').addEventListener('click', () => {
+      if(!currentUser) { alert("Faça login para comentar."); return; }
+      const texto = document.getElementById('newComment').value.trim();
+      if(!texto) return;
+      comentarios.push({ autor: currentUser.nome, texto: texto, timestamp: Date.now() });
+      salvarTudo(); renderComentarios(); document.getElementById('newComment').value = '';
+    });
+    document.getElementById('uploadPaymentBtn').addEventListener('click', () => {
+      if(!currentUser) { alert("Faça login para anexar comprovativo."); return; }
+      const desc = document.getElementById('paymentDesc').value;
+      const file = document.getElementById('paymentFile').files[0];
+      if(!file) { alert("Selecione uma imagem de comprovativo."); return; }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pagamentos.push({ autor: currentUser.nome, descricao: desc, imagemDataUrl: e.target.result, timestamp: Date.now() });
+        salvarTudo(); renderPagamentos(); document.getElementById('paymentDesc').value = ''; document.getElementById('paymentFile').value = '';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    const darkBtn = document.getElementById('darkModeToggle');
+    darkBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      darkBtn.innerText = document.body.classList.contains('dark') ? '☀️ Claro' : '🌙 Escuro';
+    });
+    const modal = document.getElementById('authModal');
+    document.getElementById('closeModal').onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if(e.target === modal) modal.style.display = 'none'; };
+    document.getElementById('showLoginTab').onclick = () => { document.getElementById('loginForm').style.display = 'block'; document.getElementById('regForm').style.display = 'none'; };
+    document.getElementById('showRegTab').onclick = () => { document.getElementById('loginForm').style.display = 'none'; document.getElementById('regForm').style.display = 'block'; };
+    document.getElementById('doLoginBtn').onclick = () => {
+      const email = document.getElementById('loginEmail').value;
+      const pass = document.getElementById('loginPassword').value;
+      if(loginUser(email, pass)) { modal.style.display = 'none'; updateUserUI(); renderComentarios(); renderPagamentos(); }
+      else alert("Credenciais inválidas");
+    };
+    document.getElementById('doRegBtn').onclick = () => {
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const pass = document.getElementById('regPassword').value;
+      if(registerUser(name, email, pass)) { alert("Registo ok! Faça login."); document.getElementById('showLoginTab').click(); }
+      else alert("Email já registado");
+    };
+  });
+</script>
+</body>
+</html>
